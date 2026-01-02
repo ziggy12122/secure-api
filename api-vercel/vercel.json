@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/**/*.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/check_access",
+      "dest": "/api/check_access.py"
+    },
+    {
+      "src": "/api/log_usage",
+      "dest": "/api/log_usage.py"
+    },
+    {
+      "src": "/api/update_access",
+      "dest": "/api/update_access.py"
+    },
+    {
+      "src": "/api/health",
+      "dest": "/api/health.py"
+    }
+  ],
+  "functions": {
+    "api/**/*.py": {
+      "maxDuration": 10
+    }
+  }
+}
+
